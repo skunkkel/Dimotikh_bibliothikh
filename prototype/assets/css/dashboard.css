@@ -1,0 +1,274 @@
+
+/* DASHBOARD-ΒΑΣΙΚΗ ΔΙΑΤΑΞΗ */
+
+.dashboard-wrapper {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+    margin: 20px 0 35px;
+    min-height: 65vh;
+}
+
+/* ΠΛΕΥΡΙΚΟ MENU */
+
+.dashboard-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background-color: #E5EBE2;
+    color: #263B35;
+    padding: 25px 18px;
+    border: 1px solid #D0DCD1;
+    border-radius: 12px;
+}
+
+.sidebar-title {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #263B35;
+}
+
+.sidebar-subtitle {
+    color: #53665B;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.sidebar-link {
+    display: block;
+    color: #344B43;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    transition: background-color 0.2s;
+}
+
+.sidebar-link:hover {
+    background-color: #D0DCD1;
+    color: #263B35;
+}
+
+.sidebar-link span {
+    margin-right: 8px;
+}
+
+/* ΠΕΡΙΟΧΗ ΠΕΡΙΕΧΟΜΕΝΟΥ */
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 5px;
+    /* Αφαίρεση πλαισίου/φόντου της γενικής κλάσης του style.css */
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.dashboard-heading h2 {
+    color: #263B35;
+    font-weight: bold;
+}
+
+.dashboard-heading p {
+    color: #687782;
+    margin-bottom: 0;
+}
+
+/* ΕΝΔΕΙΞΗ ΡΟΛΟΥ */
+
+.role-badge {
+    background-color: #DCE5D9;
+    color: #263B35;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* ΚΑΡΤΕΣ DASHBOARD */
+
+.dashboard-card {
+    background-color: #FFFFFF;
+    color: #263B35;
+    border: 1px solid #DCE2E8;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-card .card-body {
+    padding: 25px;
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card .card-title {
+    color: #263B35;
+    font-weight: bold;
+}
+
+.dashboard-card .card-text {
+    color: #687782;
+    min-height: 65px;
+}
+
+.dashboard-card .btn {
+    margin-top: 10px;
+}
+
+/* DARKMODE */
+
+:root[data-theme="dark"] .dashboard-sidebar {
+    background-color: #1D302A;
+    color: #F4F5F0;
+    border-color: #52665B;
+}
+
+:root[data-theme="dark"] .sidebar-title {
+    color: #F4F5F0;
+}
+
+:root[data-theme="dark"] .sidebar-subtitle {
+    color: #D0DCD1;
+}
+
+:root[data-theme="dark"] .sidebar-link {
+    color: #F4F5F0;
+}
+
+:root[data-theme="dark"] .sidebar-link:hover {
+    background-color: #52665B;
+    color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .dashboard-heading h2 {
+    color: #F4F5F0;
+}
+
+:root[data-theme="dark"] .dashboard-heading p {
+    color: #D0DCD1;
+}
+
+:root[data-theme="dark"] .role-badge {
+    background-color: #A8B9A5;
+    color: #263B35;
+}
+
+:root[data-theme="dark"] .dashboard-card {
+    background-color: #344B43;
+    color: #F4F5F0;
+    border-color: #52665B;
+}
+
+:root[data-theme="dark"] .dashboard-card .card-title {
+    color: #F4F5F0;
+}
+
+:root[data-theme="dark"] .dashboard-card .card-text {
+    color: #DCE5D9;
+}
+
+:root[data-theme="dark"] .dashboard-card .btn-primary {
+    background-color: #A8B9A5;
+    border-color: #A8B9A5;
+    color: #263B35;
+}
+
+:root[data-theme="dark"] .dashboard-card .btn-primary:hover {
+    background-color: #DCE5D9;
+    border-color: #DCE5D9;
+    color: #263B35;
+}
+
+/* RESPONSIVE-DESIGN */
+
+@media (max-width: 768px) {
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+    }
+
+    .dashboard-content {
+        padding: 10px 0;
+    }
+}
+
+/* EXTRA για darkmode */
+
+/* Τίτλος καλωσορίσματος */
+:root[data-theme="dark"] .dashboard-heading h2 {
+    color: #DCE5D9 !important;
+}
+
+/* Kείμενο κάτω από τον τίτλο */
+:root[data-theme="dark"] .dashboard-heading p {
+    color: #D0DCD1 !important;
+}
+
+/* Τίτλοι και κείμενα στο sidebar */
+:root[data-theme="dark"] .dashboard-sidebar h4 {
+    color: #F4F5F0 !important;
+}
+
+:root[data-theme="dark"] .dashboard-sidebar p {
+    color: #D0DCD1 !important;
+}
+
+/* Τίτλοι και περιγραφές στις κάρτες */
+:root[data-theme="dark"] .dashboard-card .card-title {
+    color: #F4F5F0 !important;
+}
+
+:root[data-theme="dark"] .dashboard-card .card-text {
+    color: #DCE5D9 !important;
+}
+
+
+/* ΤΕΛΙΚΗ ΡΥΘΜΙΣΗ ΚΕΙΜΕΝΟΥ ΚΑΛΩΣΟΡΙΣΜΑΤΟΣ */
+
+html[data-theme="dark"] .dashboard-content .dashboard-heading h2,
+html[data-theme="dark"] .dashboard-content .dashboard-heading h2 * {
+    color: #DCE5D9 !important;
+}
+
+html[data-theme="dark"] .dashboard-content .dashboard-heading p,
+html[data-theme="dark"] .dashboard-content .dashboard-heading p * {
+    color: #D0DCD1 !important;
+}
+
+/* Εξασφάλιση ανοιχτόχρωμου κειμένου στο υπόλοιπο dashboard */
+
+html[data-theme="dark"] .dashboard-content {
+    color: #F4F5F0;
+}
+
+html[data-theme="dark"] .dashboard-content h2,
+html[data-theme="dark"] .dashboard-content h3,
+html[data-theme="dark"] .dashboard-content h4,
+html[data-theme="dark"] .dashboard-content h5 {
+    color: #F4F5F0;
+}
+
+html[data-theme="dark"] .dashboard-content p {
+    color: #DCE5D9;
+}
